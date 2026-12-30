@@ -22,3 +22,9 @@ export const motif = {
     document.addEventListener('visibilitychange', update);
   },
 };
+
+const tool = location.pathname.match(/\/(jay|today|phone)\.html$/)?.[1];
+if (tool && window.parent !== window) {
+  const report = () => window.parent.postMessage({ type: 'motif:desk', tool }, location.origin);
+  document.addEventListener('pointerdown', report, { passive: true, capture: true });
+}
