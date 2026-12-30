@@ -1,0 +1,284 @@
+motif-tool {
+  display: block;
+  width: 340px;
+  height: 676px;
+  padding: 0;
+  background: none;
+}
+.fit {
+  position: relative;
+  width: 340px;
+  height: 676px;
+  overflow: hidden;
+}
+.phone {
+  --s: 0.7;
+  position: absolute;
+  left: 18px;
+  top: 8px;
+  width: 434px;
+  height: 906px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  border-radius: 79px;
+  background: linear-gradient(100deg, #4b4d52, #1c1d20 5%, #2b2c30 50%, #17181a 95%, #55575c);
+  box-shadow:
+    inset 0 0 0 1px #5a5c61,
+    inset 0 0 0 2.5px #1a1b1d,
+    0 16px 28px -8px rgba(0, 0, 0, 0.36);
+  font-family: system-ui;
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.phone::before {
+  content: '';
+  position: absolute;
+  inset: 4.5px;
+  border-radius: 75px;
+  background: #000;
+}
+.k {
+  position: absolute;
+  width: 4px;
+  background: linear-gradient(90deg, #54565b, #232427);
+  border-radius: 2px 0 0 2px;
+  left: -3px;
+}
+.k1 {
+  top: 176px;
+  height: 33px;
+}
+.k2 {
+  top: 238px;
+  height: 62px;
+}
+.k3 {
+  top: 316px;
+  height: 62px;
+}
+.k4,
+.k5 {
+  left: auto;
+  right: -3px;
+  transform: scaleX(-1);
+}
+.k4 {
+  top: 268px;
+  height: 100px;
+}
+.k5 {
+  top: 560px;
+  height: 64px;
+  opacity: 0.7;
+}
+.screen {
+  position: absolute;
+  inset: 16px;
+  border-radius: 63px;
+  overflow: hidden;
+  background: #111;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  contain: paint;
+}
+.screen:active {
+  cursor: grabbing;
+}
+.deck {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.card {
+  position: absolute;
+  top: 0;
+  width: 402px;
+  height: 874px;
+  overflow: hidden;
+  background: var(--c);
+}
+.card img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 402px;
+  height: 630px;
+  object-fit: cover;
+  transform-origin: var(--ex) 0;
+  transition: transform 0.7s cubic-bezier(0.2, 0.85, 0.25, 1);
+  will-change: transform;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 528px;
+  height: 103px;
+  background: linear-gradient(transparent, var(--fade) 48%, var(--shade) 80%, var(--c));
+  transition: opacity 0.4s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 92px;
+  background: linear-gradient(rgba(0, 0, 0, 0.42), transparent);
+}
+.card.pale::before {
+  display: none;
+}
+.full .card img {
+  transform: scale(1.388);
+}
+.full .card::after {
+  opacity: 0;
+}
+.top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19px;
+  height: 22px;
+  padding: 0 30px 0 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 17px;
+  transition: color 0.3s;
+}
+.top svg {
+  width: 78px;
+  height: 14px;
+  fill: currentColor;
+}
+.isle {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 96px;
+  height: 31px;
+  margin-left: -48px;
+  border-radius: 16px;
+  background: #000;
+}
+.home {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 139px;
+  height: 5px;
+  margin-left: -69.5px;
+  border-radius: 3px;
+  background: #fff;
+  opacity: 0.85;
+}
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 26px 42px;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.85, 0.25, 1),
+    opacity 0.3s;
+}
+.full .panel {
+  transform: translateY(240px);
+  opacity: 0;
+}
+.text {
+  transition: opacity 0.16s;
+}
+.text.off {
+  opacity: 0;
+}
+h1 {
+  margin: 0;
+  font:
+    700 38px/1.2 'Songti SC',
+    'Noto Serif CJK SC',
+    ui-serif,
+    Georgia,
+    serif;
+  letter-spacing: 0.01em;
+}
+.en h1 {
+  font:
+    600 38px/1.15 ui-serif,
+    'New York',
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+}
+.panel p {
+  margin: 10px 0 0;
+  height: 54px;
+  font-size: 18px;
+  line-height: 27px;
+  color: rgba(255, 255, 255, 0.88);
+  text-wrap: pretty;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+nav button {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+nav img {
+  position: absolute;
+  inset: 3px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition:
+    inset 0.25s,
+    width 0.25s,
+    height 0.25s;
+}
+nav button:not(.on) img {
+  filter: brightness(0.86);
+}
+nav svg {
+  position: absolute;
+  inset: -3px;
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.2s;
+  transform: rotate(-90deg);
+}
+nav .on svg {
+  opacity: 1;
+}
+nav circle + circle {
+  stroke-dasharray: 166.5;
+  stroke-dashoffset: 166.5;
+  stroke-linecap: round;
+}
+nav circle:first-child {
+  opacity: 0.32;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

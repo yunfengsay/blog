@@ -1,0 +1,8 @@
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  font: 14px system-ui;
+  -webkit-font-smoothing: antialiased;
+}
