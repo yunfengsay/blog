@@ -1,4 +1,0 @@
-# Never overwrite published artwork. Use /home/2/ for replacement images.
-# Limit the lifetime of a missing asset while the edge is switching versions.
-/home/1/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=31536000
